@@ -1,0 +1,588 @@
+% 12 December 2026.
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage{enumitem,etoolbox}
+\usepackage{booktabs,tabularx,placeins,needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black,pagebackref=true]{hyperref}
+% Bibliography back-references: ↑ 3, 7, 12
+\renewcommand*{\backref}[1]{}
+
+\renewcommand*{\backrefalt}[4]{%
+  \ifnum#1>0\relax
+    \ensuremath{\uparrow}\,#2%
+  \fi
+}
+
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\ddc}{dd^c}
+\newcommand{\psh}{\mathrm{psh}}
+\newcommand{\Levi}{\mathcal L}
+\newcommand{\barp}{\bar\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{\operatorname{pr}}
+\newcommand{\Uone}{\mathrm U(1)}
+
+\title[Null directions of the Kobayashi metric]{Null directions of the Kobayashi metric and tangents to entire curves}
+\author[Zhijian Chen]{Zhijian Chen\textsuperscript{1}}
+\address{\textsuperscript{1}Institute of Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\date{\today}
+\subjclass[2020]{Primary 32F45, 32Q45. Secondary 32H30, 14J40}
+\keywords{Kobayashi--Royden pseudometric, entire curve, Brody hyperbolicity, blow-up}
+
+\setcounter{tocdepth}{1}
+% Retain normal section spacing after the contents, without amsart's extra skip.
+\makeatletter
+\patchcmd{\@starttoc}{\addvspace{32\p@\@plus14\p@}}{}{}%
+  {\PackageError{kobayashi-null-directions}{Cannot adjust contents spacing}{}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+Kobayashi asked whether every null direction of the infinitesimal
+Kobayashi metric on a compact complex manifold is tangent to an entire
+curve. We give a counterexample by blowing up a product of two curves
+and a projective line along a smooth curve. More generally, in each
+dimension $n\geq 3$ we construct smooth projective manifolds on which,
+at a specified point, the null vectors form a hyperplane and the
+velocities of entire curves form a subspace of any prescribed dimension
+between $1$ and $n-2$. We compute the infinitesimal metric at this point.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+Let $X$ be a complex manifold and $p\in X$. We use the normalization
+of the Kobayashi--Royden pseudometric for which
+\begin{equation}\label{eq:royden}
+ \kappa_X(p;v)=\inf\{R^{-1}:R>0,\ f\in\OO(\Delta,X),\
+                   f(0)=p,\ f'(0)=Rv\},
+\end{equation}
+where $\Delta$ denotes the unit disc. Put
+\[
+ N_p=\{v\in T_pX:\kappa_X(p;v)=0\},\qquad
+ E_p=\{f'(0): f\in\OO(\C,X),\ f(0)=p\}.
+\]
+Rescaling an entire curve gives $E_p\subset N_p$. The two sets are
+cones. We make no assumption that they are vector spaces.
+
+Kobayashi introduced the intrinsic pseudodistance in
+\cite{Kobayashi1967}, and Royden proved that it is obtained by
+integrating \eqref{eq:royden} \cite{Royden1971}. For compact $X$,
+Brody's theorem \cite{Brody1978} states that $X$ is hyperbolic if
+and only if every entire curve in $X$ is constant. Brody's
+reparametrization allows the centers of the discs to move. In
+Problem~48 of the collection edited by Wakabayashi
+\cite[p.~169]{Wakabayashi1980}, S.~Kobayashi asked whether, given a
+nonzero vector $v\in N_p$ on a compact complex manifold, one can choose
+an entire curve through $p$ tangent to $v$. We give a negative answer.
+
+\begin{theorem}\label{thm:main}
+Let $n\geq3$ and $1\leq r\leq n-2$. There exist a smooth complex
+projective $n$-fold $X$, a point $p\in X$ and a projective linear
+space $L\simeq\PP^r$ in an exceptional fiber through $p$ with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Every entire curve through $p$ is contained in $L$, and
+      $E_p=T_pL$.
+\item In suitable coordinates
+      $T_pX=\C\oplus\C^{n-r-1}\oplus\C^r$, with $T_pL$ the last
+      summand, one has
+      \begin{equation}\label{eq:formula}
+      \kappa_X(p;\lambda,\alpha,\beta)=
+      \max\{|\lambda|,\sqrt{|\lambda|\,\|\beta\|_\infty}\}.
+      \end{equation}
+      In particular $N_p=\{0\}\oplus\C^{n-r-1}\oplus\C^r$.
+\end{enumerate}
+\end{theorem}
+
+Here the linear structure on $L$ is that of the projectivized normal
+space to the center of a blow-up. Since the whole image of the curve
+in~\textup{(i)} is contained in $L$, allowing a ramified
+parametrization and taking the first nonzero derivative does not supply
+any of the missing directions.
+
+Winkelmann \cite[Questions 1 and 2, Theorem 3]{Winkelmann2007}
+distinguished two questions about the base point. He constructed a
+blow-up of an abelian threefold with an entire curve through every
+point, whereas every Brody curve lies in the exceptional divisor.
+Here a Brody curve means a nonconstant entire curve with bounded
+derivative for a Hermitian metric on the compact target. In our
+examples even the velocities of Brody curves through $p$ fill
+$E_p\setminus\{0\}$, since they can be realized on lines in $L$.
+The obstruction is the requirement on the direction. The question
+of existence through a prescribed point alone is separate.
+For an investigation of null vectors and higher-order tangency in a
+noncompact setting, see Nikolov and Thomas \cite{NikolovThomas2008}
+on the spectral ball.
+
+We first give the threefold example without using any result on
+hyperbolic hypersurfaces. We then compute the metric in a class of
+blow-ups and construct the examples of Theorem~\ref{thm:main}.
+The last section compares the infinitesimal formula with the
+Kobayashi pseudodistance.
+
+\section{A threefold and a prescribed tangent direction}\label{sec:threefold}
+
+Let $B$ be a smooth connected projective curve of genus at least two.
+Choose a nonconstant morphism $t:B\to\PP^1$ unramified over $0$ and
+$\infty$. A change of coordinate on the target of any nonconstant
+meromorphic function on $B$ suffices. Fix $b_0$ over $0$ and a point
+$a_0\in B$. On $M=B\times B\times\PP^1$ consider the curve
+\[
+ Z=\{(a,b,x):a=a_0,\ t(b)=x^4\}.
+\]
+The equality is in $\PP^1$. The two maps in the fiber product have
+disjoint branch loci, so at each point at least one is a submersion.
+Thus $Z$ is smooth. The threefold $X=\Bl_Z M$ is smooth and projective.
+
+Take a local coordinate $s$ at $a_0$ with $s(a_0)=0$ and use $t$ as a
+local coordinate at $b_0$. Over these coordinate discs and the affine
+$x$-line, the ideal of $Z$ is generated by $s$ and $t-x^4$.
+In the blow-up chart corresponding to the first generator we have
+coordinates $(s,x,z)$ with
+\begin{equation}\label{eq:chart}
+ t=x^4+sz .
+\end{equation}
+These coordinates range over all triples for which $s$ and $x^4+sz$
+belong to the two coordinate discs. In particular, no separate bounds
+on $x$ and $z$ are imposed. Let $p$ be the origin and
+$v=\partial/\partial x|_p$.
+
+For a fixed sufficiently small $c\ne0$ and every $R>0$ the map
+\[
+ \zeta\longmapsto
+ \left(c\zeta^2,\ R\zeta,\ -\frac{R^4}{c}\zeta^2\right),
+ \qquad |\zeta|<1,
+\]
+lies in this chart, since $t=0$. Its derivative at zero is exactly
+$Rv$. It follows from \eqref{eq:royden} that $v\in N_p$.
+On the other hand, every entire curve through $p$ projects constantly
+to both copies of $B$, by uniformization and Liouville's theorem.
+Consequently $s=t=0$ and hence $x=0$ along its germ at $p$ by
+\eqref{eq:chart}. It lies locally, and therefore globally, in the
+exceptional line over $(a_0,b_0,0)$. This proves the asserted failure
+of tangency.
+
+\begin{remark}\label{rem:order}
+The order four in this example can be read off from the Taylor
+coefficients. Replace $x^4$ by $x^m$ for an integer $m\geq1$. For
+$m\geq4$ the same discs work with $z=-R^m\zeta^{m-2}/c$. For
+$m\leq3$ every null vector at the origin is tangent to the exceptional
+line. Indeed, the $s$-component vanishes by projection to $B$. If
+a disc has velocity $R(0,\alpha,\beta)$, then $sz$ has order at
+least three at zero. For $m\leq2$ the coefficient of $\zeta^m$ in $t$
+is $(R\alpha)^m$, and for $m=3$ it is
+$(R\alpha)^3+s_2R\beta$, where $s_2$ is the quadratic coefficient of
+$s$. The coefficients of $s$ and $t$ of any fixed order are bounded
+independently of the disc. In fact, both projections lift to maps
+$\Delta\to\Delta$ fixing zero in pointed universal covering coordinates.
+Schwarz's lemma keeps the lifts on a fixed smaller disc in the
+coordinate neighborhoods, and Cauchy's estimates apply there.
+Letting $R$ tend to infinity gives $\alpha=0$.
+\end{remark}
+
+\section{The infinitesimal metric on a blow-up}\label{sec:metric}
+
+We give a common computation for the examples below. The following
+elementary lifting observation will allow the discs to leave the
+coordinate neighborhoods.
+
+\begin{lemma}\label{lem:lift}
+Let $\pi:\widetilde M\to M$ be the blow-up of a complex manifold along
+a smooth closed submanifold $Z$. Every holomorphic map $f$ from a
+connected Riemann surface to $M$ with image not contained in $Z$
+lifts uniquely to $\widetilde M$.
+\end{lemma}
+
+\begin{proof}
+Outside the discrete set $f^{-1}(Z)$ the lift is forced. At a point
+of this set choose local coordinates in which $Z$ is given by
+$w_0=\cdots=w_r=0$. The projective coordinate of the lift is
+$[w_0\circ f:\cdots:w_r\circ f]$. Dividing these functions by their
+largest common power of a local parameter gives a holomorphic map
+to $\PP^r$ across the point. The incidence equations of the blow-up
+hold by continuity. The extensions agree by uniqueness.
+\end{proof}
+
+Let $q,r\geq1$ and let $Y$ be a smooth connected projective $q$-fold
+with a point $y_0$ at which every tangent vector is the derivative of
+a holomorphic disc centered at $y_0$. We require the disc to be
+defined on all of $\Delta$, even for arbitrarily large prescribed
+derivatives. On
+\[
+ M=B\times B^r\times Y
+\]
+write $(a,b_1,\ldots,b_r,y)$ for the product coordinates. Fix
+$o=(a_0,b_0,\ldots,b_0,y_0)$. Let $Z\subset M$ be a smooth closed
+algebraic subvariety contained in $\{a_0\}\times B^r\times Y$.
+Suppose that, in local coordinates $s,t_i,x$ centered at $o$, its
+ideal is generated by
+\begin{equation}\label{eq:center}
+ s,\qquad t_i-G_i(x)\quad (1\leq i\leq r),
+ \qquad G_i(x)=O(\|x\|^4).
+\end{equation}
+Here $s=s(a)$, $t_i=t_i(b_i)$, and $x=(x_1,\ldots,x_q)$ is a
+coordinate system on $Y$. We allow $G_i=0$.
+Take universal covering maps $\pi_a,\pi_i:\Delta\to B$ sending
+zero to $a_0,b_0$, respectively. By scaling each coordinate and the
+corresponding $G_i$ by the same nonzero constant where necessary,
+we arrange that
+\begin{equation}\label{eq:norm}
+ (s\circ\pi_a)'(0)=(t_i\circ\pi_i)'(0)=1 .
+\end{equation}
+On $X=\Bl_ZM$ the chart for the generator $s$ has coordinates
+$(s,x,z)$ satisfying
+\begin{equation}\label{eq:genchart}
+ t_i=G_i(x)+sz_i,\qquad 1\leq i\leq r.
+\end{equation}
+Let $p$ denote the origin and $L$ the exceptional fiber over $o$.
+
+\begin{proposition}\label{prop:metric}
+In these coordinates $\kappa_X$ at $p$ is given by
+\eqref{eq:formula}. In particular $N_p=\ker ds$.
+\end{proposition}
+
+\begin{proof}
+Suppose a disc centered at $p$ has derivative
+$R(\lambda,\alpha,\beta)$ with $R>0$. Its projections to the
+$B$-factors lift to holomorphic self-maps of $\Delta$ sending zero
+to zero. By \eqref{eq:norm} the first lift has derivative $R\lambda$.
+By \eqref{eq:genchart} the remaining lifts have zero first derivative
+and quadratic coefficients $R^2\lambda\beta_i$. Indeed, the leading
+coefficient of a germ vanishing to order at least two is unchanged
+to second order by a target coordinate change tangent to the identity.
+Schwarz's lemma applied once to the first lift and twice to each of
+the others gives
+\[
+ R|\lambda|\leq1,\qquad R^2|\lambda\beta_i|\leq1 .
+\]
+This proves the lower bound.
+
+For the reverse inequality first take $\lambda\ne0$ and $R>0$
+satisfying these inequalities. Define a disc in $M$ by choosing
+\[
+ a(\zeta)=\pi_a(R\lambda\zeta),\qquad
+ b_i(\zeta)=\pi_i(R^2\lambda\beta_i\zeta^2)
+\]
+and a disc in $Y$ with center $y_0$ and velocity $R\alpha$.
+Since $a$ is nonconstant the image is not contained in $Z$, so the
+disc lifts over all of $\Delta$ by Lemma~\ref{lem:lift}. Near zero
+the lift is in the chart \eqref{eq:genchart}, since $s$ has a simple
+zero and each numerator below vanishes to order at least two. We get
+\[
+ z_i(\zeta)=
+ \frac{t_i(b_i(\zeta))-G_i(x(\zeta))}{s(a(\zeta))}
+ =R\beta_i\zeta+O(\zeta^2).
+\]
+Thus the lifted disc has center $p$ and the required velocity.
+
+If $\lambda=0$, let $R>0$ be arbitrary. Take $c\ne0$ so small that
+$|c|\leq1$ and $|c|R\|\beta\|_\infty\leq1$, and replace the first
+$r+1$ components by
+\[
+ a(\zeta)=\pi_a(c\zeta^2),\qquad
+ b_i(\zeta)=\pi_i(cR\beta_i\zeta^3).
+\]
+Now $s=c\zeta^2+O(\zeta^4)$ and
+$t_i-G_i=cR\beta_i\zeta^3+O(\zeta^4)$. The same quotient gives
+$z_i=R\beta_i\zeta+O(\zeta^2)$. Again the lift is global and has
+the prescribed velocity. This proves \eqref{eq:formula}.
+\end{proof}
+
+\section{The dimension of the space of entire velocities}\label{sec:families}
+
+We give two choices for the functions $G_i$ in \eqref{eq:center}.
+The first uses only maps of curves. In the second a pencil of
+hypersurfaces allows $q$ to vary independently of $r$.
+
+\subsection{A product of curves}
+For $k\geq1$ take $q=r=k$, $Y=(\PP^1)^k$, $y_0=(0,\ldots,0)$,
+and let $t$ be as in Section~\ref{sec:threefold}. In the notation of
+Section~\ref{sec:metric} let
+\[
+ Z=\{a=a_0,\ t(b_i)=x_i^4\ \text{for }1\leq i\leq k\}.
+\]
+This is a product of the smooth fiber products in
+Section~\ref{sec:threefold} with a point. Affine lines give all
+prescribed velocities in $T_{y_0}Y$. Proposition~\ref{prop:metric}
+therefore applies. If $f:\C\to X$ passes through $p$, its projections
+to all the copies of $B$ are constant. The equations in the blow-up
+chart give $x_i^4=0$ along the germ, so $f$ maps into $L$ by the
+identity theorem. All tangent vectors to $L$ occur as velocities of
+affine lines in the chart $L\supset\C^k$. We have proved the following
+special case of the theorem.
+
+\begin{corollary}\label{cor:odd}
+For every $k\geq1$ a single blow-up of $B^{k+1}\times(\PP^1)^k$
+along a smooth center gives a projective $(2k+1)$-fold with
+$\dim N_p=2k$ and $\dim E_p=k$.
+\end{corollary}
+
+\subsection{A pencil with a hyperbolic fiber}
+We need a morphism $h:Y\to\PP^1$ for which one fiber admits no
+nonconstant entire curve, while arbitrary velocities in $Y$ can be
+realized at a point of that fiber. The existence of smooth hyperbolic
+hypersurfaces in projective space is classical. Brody and Green
+\cite{BrodyGreen1977} gave examples in $\PP^3$, and Masuda and Noguchi
+\cite{MasudaNoguchi1996} constructed examples in higher dimensions.
+We use only the existence assertion contained in the main theorem of
+Brotbek \cite{Brotbek2017}, according to which a general hypersurface
+of sufficiently high degree is hyperbolic.
+
+\begin{lemma}\label{lem:pencil}
+For every $q\geq1$ there is a smooth connected projective $q$-fold
+$Y$ with a surjective morphism $h:Y\to\PP^1$ such that $h^{-1}(0)$
+is smooth and hyperbolic. At some point $y_0$ of that fiber every
+tangent vector of $Y$ is the velocity of an entire curve in $Y$.
+\end{lemma}
+
+\begin{proof}
+For $q=1$ take the identity of $\PP^1$. For $q\geq2$ choose a
+smooth hyperbolic hypersurface $H=\{F_0=0\}\subset\PP^q$ as above
+and a hypersurface $\{F_1=0\}$ of the same degree transverse to it,
+by Bertini's theorem. The incidence variety
+\[
+ Y=\{(u,[v_0:v_1])\in\PP^q\times\PP^1:
+                    F_0(u)v_1=F_1(u)v_0\}
+\]
+is the blow-up of $\PP^q$ along $W=\{F_0=F_1=0\}$. Indeed, near $W$
+the two equations, in a local trivialization, form part of a coordinate
+system and give the usual blow-up charts. Away from $W$ the first
+projection is an isomorphism. In particular $Y$ is smooth and connected.
+The second projection $h$ has fiber $H\times\{[0:1]\}$ over zero.
+Choose $y_0$ above a point of $H\setminus W$. In an affine chart of
+$\PP^q$ through that point every velocity is realized by a line,
+allowing a constant map for the zero vector. The line lifts over all
+of $\C$ by Lemma~\ref{lem:lift}, and the first projection is a local
+isomorphism at $y_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $q=n-r-1$ and take $Y,h,y_0$ as in Lemma~\ref{lem:pencil}.
+Let $g=h^4:Y\to\PP^1$, where the fourth power is taken in the target
+coordinate. Its set of critical values is finite. Indeed the critical
+locus is algebraic and its image is closed by properness. The image
+is proper by Sard's theorem, hence finite. Choose $t:B\to\PP^1$ whose
+branch values avoid these critical values, by postcomposing any
+nonconstant map with a general projective automorphism of $\PP^1$.
+In particular $t$ is unramified over zero. Fix $b_0\in t^{-1}(0)$.
+
+Blow up $M=B\times B^r\times Y$ along
+\[
+ Z=\{a=a_0,\ t(b_1)=g(y),\ b_2=\cdots=b_r=b_0\},
+\]
+omitting the last conditions if $r=1$. The fiber product is smooth
+since at least one of the maps $t,g$ is a submersion at each pair
+with the same image. Thus $Z$ is smooth of codimension $r+1$.
+At $o=(a_0,b_0,\ldots,b_0,y_0)$ we can use $t$ on each $b_i$-factor.
+The local equations have the form \eqref{eq:center} with
+$G_1=h^4$, $G_i=0$ for $i\geq2$, up to the constant rescaling in
+\eqref{eq:norm}. The resulting $X$ has dimension $1+r+q=n$ and
+Proposition~\ref{prop:metric} proves \textup{(ii)}.
+
+Let $f:\C\to X$ satisfy $f(0)=p$. The projections to $B$ are constant.
+Thus \eqref{eq:genchart} implies $h(y)=0$ along the germ of the
+projection of $f$ to $Y$. The morphism $h$ and the projection to $Y$
+are defined everywhere, so the identity theorem places the projected
+curve in $h^{-1}(0)$ on all of $\C$. Hyperbolicity of this fiber
+makes the projection constant. Hence $f$ maps into the exceptional
+fiber $L\simeq\PP^r$ over $o$. Affine lines through $p$ in $L$ realize
+all nonzero vectors in $T_pL$. Their parametrizations extend to
+$\PP^1$, so their derivatives on $\C$ are bounded with respect to
+the Euclidean metric on the source and any Hermitian metric on $X$.
+This proves \textup{(i)}.
+\end{proof}
+
+\subsection{An upper bound from a map to a curve}
+The difference $\dim N_p-\dim E_p=n-2$ for $r=1$ is maximal under
+the following hypotheses, even at a critical point of the map to
+the curve.
+
+\begin{proposition}\label{prop:upper}
+Let a connected complex $n$-fold $X$ admit a nonconstant holomorphic
+map $u$ to a compact curve of genus at least two. At every $p$ the
+cone $N_p$ is contained in the zero set of a nonzero homogeneous
+polynomial on $T_pX$. In particular, if $N_p$ and $E_p$ are vector
+spaces and $E_p\ne0$, then $\dim N_p-\dim E_p\leq n-2$.
+\end{proposition}
+
+\begin{proof}
+In local coordinates at $p$ write the germ of $u$ in a pointed
+inverse uniformizing coordinate as
+$P_m(x)+O(\|x\|^{m+1})$, where $P_m$ is the first nonzero homogeneous
+part. For a disc $f$ as in \eqref{eq:royden}, the lift to $\Delta$
+of $u\circ f$ fixing zero has coefficient $R^mP_m(v)$ in degree $m$.
+Its modulus is at most one by Cauchy's estimates. Arbitrarily large
+$R$ force $P_m(v)=0$.
+\end{proof}
+
+\section{The pseudodistance and the convexified metric}\label{sec:distance}
+
+Let $\widehat\kappa_X(p;\cdot)$ be the Kobayashi--Buseman
+pseudometric, the largest seminorm dominated by $\kappa_X(p;\cdot)$
+(see \cite{NikolovPflug2006}). Formula \eqref{eq:formula} gives
+\begin{equation}\label{eq:buseman}
+ \widehat\kappa_X(p;\lambda,\alpha,\beta)=|\lambda|.
+\end{equation}
+Indeed $|\lambda|$ is an admissible seminorm. Every such seminorm
+vanishes on $\ker ds$ and is bounded by $|\lambda|$ on the first
+summand. Thus \eqref{eq:formula} and \eqref{eq:buseman} have the same
+null vectors, although their values can differ by an arbitrarily
+large factor.
+
+We finish by computing the Kobayashi pseudodistance $d_X$ on both
+families. Recall that $d_X$ is the infimum of the sums of Poincar\'e
+distances between parameters of successive discs in a chain joining
+the two given points \cite{Kobayashi1967}. We use
+$\rho_\Delta(0,z)=\operatorname{arctanh}|z|$.
+For the classical relation between this pseudodistance and removal
+of analytic subsets of codimension at least two, see
+\cite{CampbellOgawa1975,CampbellHowardOchiai1976}.
+Here one can lift the chains directly.
+
+\begin{proposition}
+Write $u_0,\ldots,u_r:X\to B$ for the projections to the factors
+$a,b_1,\ldots,b_r$. For the blow-ups of Section~\ref{sec:families}
+and any $P,Q\in X$,
+\[
+ d_X(P,Q)=\max_{0\leq i\leq r}d_B(u_i(P),u_i(Q)).
+\]
+\end{proposition}
+
+\begin{proof}
+For a blow-up with smooth center whose projectivized normal bundle
+has a holomorphic section, every disc downstairs lifts. A disc in
+the center lifts by the section, and Lemma~\ref{lem:lift} applies
+to all other discs. Each fiber has zero pseudodistance since it is
+a point or a projective space. One may therefore lift any chain and
+join the endpoints in the intervening fibers at arbitrarily small
+cost, including the first and last fibers. The opposite inequality
+follows by projection. This proves that the pseudodistance is the
+pullback of the one downstairs.
+
+In the blow-up of $M$ the normal bundle of the center contains the
+line summand $T_{a_0}B$ from the first factor, giving the required
+section. In the construction of $Y$ the normal bundle of $W$ in
+$\PP^q$ is the direct sum of the two line bundles of its defining
+hypersurfaces restricted to $W$, again giving such a section.
+Thus $d_Y=0$ in that case. The same holds for $Y=(\PP^1)^k$ by
+varying the factors one at a time.
+
+It remains to compute the distance in $B^{r+1}$, since the $Y$
+coordinate in $M$ can be changed at zero cost. Projection gives the
+lower bound. For the reverse, the distance in $B$ equals the
+infimum of the Poincar\'e distances between lifts of two given
+points. This follows by lifting chains successively to the disc
+and applying Schwarz--Pick, and conversely by projecting a disc.
+Choose $D$ greater than the maximum in the statement. For each
+factor take a universal covering map sending $0$ to the first point
+and some $w_i$ with $|w_i|<\tanh D$ to the second. Precomposing it
+by $\zeta\mapsto w_i\zeta/\tanh D$ gives a common pair of parameters
+$0,\tanh D$ for the product disc. Letting $D$ decrease to the maximum
+gives the result.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Brody1978}
+R.~Brody.
+\newblock Compact manifolds and hyperbolicity.
+\newblock {\em Trans. Amer. Math. Soc.}, 235:213--219, 1978.
+\newblock \href{https://doi.org/10.1090/S0002-9947-1978-0470252-3}{doi:\nolinkurl{10.1090/S0002-9947-1978-0470252-3}}.
+
+\bibitem{BrodyGreen1977}
+R.~Brody and M.~Green.
+\newblock A family of smooth hyperbolic hypersurfaces in $\PP^3$.
+\newblock {\em Duke Math. J.}, 44(4):873--874, 1977.
+\newblock \href{https://doi.org/10.1215/S0012-7094-77-04440-4}{doi:\nolinkurl{10.1215/S0012-7094-77-04440-4}}.
+
+\bibitem{Brotbek2017}
+D.~Brotbek.
+\newblock On the hyperbolicity of general hypersurfaces.
+\newblock {\em Publ. Math. Inst. Hautes \'Etudes Sci.}, 126:1--34, 2017.
+\newblock \href{https://doi.org/10.1007/s10240-017-0090-3}{doi:\nolinkurl{10.1007/s10240-017-0090-3}}.
+
+\bibitem{CampbellHowardOchiai1976}
+L.~A.~Campbell, A.~Howard and T.~Ochiai.
+\newblock Moving holomorphic disks off analytic subsets.
+\newblock {\em Proc. Amer. Math. Soc.}, 60:106--108, 1976.
+\newblock \href{https://doi.org/10.1090/S0002-9939-1976-0425186-0}{doi:\nolinkurl{10.1090/S0002-9939-1976-0425186-0}}.
+
+\bibitem{CampbellOgawa1975}
+L.~A.~Campbell and R.~H.~Ogawa.
+\newblock On preserving the Kobayashi pseudodistance.
+\newblock {\em Nagoya Math. J.}, 57:37--47, 1975.
+\newblock \href{https://doi.org/10.1017/S0027763000016536}{doi:\nolinkurl{10.1017/S0027763000016536}}.
+
+\bibitem{Kobayashi1967}
+S.~Kobayashi.
+\newblock Invariant distances on complex manifolds and holomorphic mappings.
+\newblock {\em J. Math. Soc. Japan}, 19(4):460--480, 1967.
+\newblock \href{https://doi.org/10.2969/jmsj/01940460}{doi:\nolinkurl{10.2969/jmsj/01940460}}.
+
+\bibitem{MasudaNoguchi1996}
+K.~Masuda and J.~Noguchi.
+\newblock A construction of hyperbolic hypersurface of $\PP^n(\C)$.
+\newblock {\em Math. Ann.}, 304:339--362, 1996.
+\newblock \href{https://doi.org/10.1007/BF01446298}{doi:\nolinkurl{10.1007/BF01446298}}.
+
+\bibitem{NikolovPflug2006}
+N.~Nikolov and P.~Pflug.
+\newblock On the definition of the Kobayashi--Buseman pseudometric.
+\newblock {\em Internat. J. Math.}, 17(10):1145--1149, 2006.
+\newblock \href{https://doi.org/10.1142/S0129167X06003874}{doi:\nolinkurl{10.1142/S0129167X06003874}}.
+
+\bibitem{NikolovThomas2008}
+N.~Nikolov and P.~J.~Thomas.
+\newblock On the zero set of the Kobayashi--Royden pseudometric of the spectral unit ball.
+\newblock {\em Ann. Polon. Math.}, 93(1):53--68, 2008.
+\newblock \href{https://doi.org/10.4064/ap93-1-4}{doi:\nolinkurl{10.4064/ap93-1-4}}.
+
+\bibitem{Royden1971}
+H.~L.~Royden.
+\newblock Remarks on the Kobayashi metric.
+\newblock In {\em Several Complex Variables II, Maryland 1970}, Lecture Notes in Math., vol.~185, pages 125--137. Springer, Berlin, 1971.
+\newblock \href{https://doi.org/10.1007/BFb0058768}{doi:\nolinkurl{10.1007/BFb0058768}}.
+
+\bibitem{Wakabayashi1980}
+I.~Wakabayashi, editor.
+\newblock Collected problems around several complex variables (in Japanese).
+\newblock {\em Sugaku}, 32(2):161--187, 1980.
+\newblock \href{https://doi.org/10.11429/sugaku1947.32.161}{doi:\nolinkurl{10.11429/sugaku1947.32.161}}.
+
+\bibitem{Winkelmann2007}
+J.~Winkelmann.
+\newblock On Brody and entire curves.
+\newblock {\em Bull. Soc. Math. France}, 135(1):25--46, 2007.
+\newblock \href{https://doi.org/10.24033/bsmf.2524}{doi:\nolinkurl{10.24033/bsmf.2524}}.
+
+\end{thebibliography}
+\end{document}
